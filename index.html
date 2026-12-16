@@ -390,6 +390,78 @@
         .nav-item.active { color: var(--primary-color); }
         .nav-item span { display: block; font-size: 0.65rem; margin-top: 5px; font-weight: 500; }
         .nav-icon { font-size: 1.2rem; }
+
+        /* Developer dashboard */
+        .developer-content { padding-top: 18px; }
+        .dev-intro { margin-bottom: 18px; }
+        .dev-intro h2 { margin: 0; color: var(--text-main); font-size: 1rem; }
+        .dev-intro p { margin: 5px 0 0; color: var(--text-muted); font-size: 0.7rem; line-height: 1.5; }
+        .dev-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+        .dev-stat {
+            background: #fff;
+            border: 1px solid #E8EDF4;
+            border-radius: 13px;
+            padding: 13px;
+            min-width: 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,.025);
+        }
+        .dev-stat-label { color: #7D899E; font-size: 0.63rem; line-height: 1.35; }
+        .dev-stat-value { color: #25334D; font-size: 1rem; font-weight: 600; margin: 7px 0 3px; }
+        .dev-stat-value.profit { color: #B06E13; font-size: 0.82rem; }
+        .dev-stat-note { color: #99A3B4; font-size: 0.58rem; line-height: 1.35; }
+        .dev-section-title { color: var(--text-main); font-size: 0.83rem; font-weight: 600; margin: 18px 0 10px; }
+        .dev-insight-card, .dev-history-card {
+            background: #fff;
+            border: 1px solid #E8EDF4;
+            border-radius: 13px;
+            padding: 13px;
+            margin-bottom: 9px;
+            box-shadow: 0 3px 10px rgba(0,0,0,.025);
+        }
+        .dev-insight-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 9px 0; }
+        .dev-insight-row:last-child { margin-bottom: 0; }
+        .dev-insight-label { color: #647189; font-size: 0.68rem; }
+        .dev-insight-value { color: #34425A; font-size: 0.68rem; font-weight: 600; text-align: right; }
+        .dev-history-controls { display: flex; gap: 7px; margin-bottom: 10px; }
+        .dev-history-controls input, .dev-history-controls select {
+            min-width: 0;
+            width: 50%;
+            padding: 9px 8px;
+            border: 1px solid #DDE4EE;
+            border-radius: 9px;
+            background: #fff;
+            color: #48566D;
+            font: inherit;
+            font-size: 0.65rem;
+        }
+        .dev-history-card { padding: 12px; }
+        .dev-history-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .dev-history-name { color: #34425A; font-size: 0.73rem; font-weight: 600; }
+        .dev-history-date { color: #98A2B2; font-size: 0.6rem; margin-top: 3px; }
+        .dev-interest { color: #27835A; background: #EAF7F0; border-radius: 20px; padding: 4px 7px; font-size: 0.58rem; white-space: nowrap; }
+        .dev-interest.maybe { color: #A56B17; background: #FFF5E7; }
+        .dev-interest.no { color: #778297; background: #F1F3F6; }
+        .dev-history-summary { color: #647189; font-size: 0.65rem; line-height: 1.55; margin: 9px 0; }
+        .dev-detail-button { border: 0; padding: 0; background: none; color: var(--primary-color); font: inherit; font-size: 0.64rem; font-weight: 500; cursor: pointer; }
+        .dev-empty { color: #8994A8; text-align: center; font-size: 0.7rem; padding: 18px 8px; }
+        .dev-modal {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 30;
+            background: rgba(15, 27, 52, .48);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .dev-modal.open { display: flex; }
+        .dev-modal-card { background: white; border-radius: 15px; width: 100%; max-height: 78%; overflow-y: auto; padding: 16px; }
+        .dev-modal-header { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+        .dev-modal-header h3 { margin: 0; color: #34425A; font-size: .9rem; }
+        .dev-modal-close { border: 0; background: #F1F3F6; border-radius: 7px; width: 27px; height: 27px; font-size: 1rem; cursor: pointer; }
+        .dev-detail-item { border-top: 1px solid #EDF0F5; padding: 8px 0; }
+        .dev-detail-item strong { display: block; color: #8994A8; font-size: .6rem; font-weight: 500; margin-bottom: 3px; }
+        .dev-detail-item span { color: #35425A; font-size: .68rem; line-height: 1.45; }
     </style>
 </head>
 <body>
@@ -605,6 +677,90 @@
             </div>
         </div>
 
+        <div id="screen-developer" class="screen">
+            <div class="header" style="padding-bottom: 16px;">
+                <div class="header-top">
+                    <div class="profile-info">
+                        <h1 style="font-size: 1.15rem;">Dashboard Developer</h1>
+                        <p>Ringkasan NebengKampus</p>
+                    </div>
+                    <div class="profile-pic">📊</div>
+                </div>
+            </div>
+            <div class="content developer-content">
+                <div class="dev-intro">
+                    <h2>Performa transaksi</h2>
+                    <p>Periode 3–17 Desember 2026 • Rekap 22 customer.</p>
+                </div>
+                <div class="dev-stat-grid">
+                    <div class="dev-stat">
+                        <div class="dev-stat-label">Total customer</div>
+                        <div class="dev-stat-value" id="dev-total-customers">—</div>
+                        <div class="dev-stat-note">Customer unik pada rekap pesanan</div>
+                    </div>
+                    <div class="dev-stat">
+                        <div class="dev-stat-label">Total omzet</div>
+                        <div class="dev-stat-value" id="dev-total-revenue">—</div>
+                        <div class="dev-stat-note">Total nilai transaksi dalam workbook</div>
+                    </div>
+                    <div class="dev-stat">
+                        <div class="dev-stat-label">Keuntungan bersih</div>
+                        <div class="dev-stat-value profit">Belum dihitung</div>
+                        <div class="dev-stat-note">Workbook belum mencatat biaya operasional</div>
+                    </div>
+                    <div class="dev-stat">
+                        <div class="dev-stat-label">Pesanan mentor / ojek</div>
+                        <div class="dev-stat-value" id="dev-order-counts">—</div>
+                        <div class="dev-stat-note" id="dev-activity-note">Sesi mentor • trip ojek</div>
+                    </div>
+                </div>
+
+                <div class="dev-section-title">Ringkasan layanan</div>
+                <div class="dev-insight-card">
+                    <div class="dev-insight-row">
+                        <span class="dev-insight-label">Omzet belajar dengan mentor</span>
+                        <span class="dev-insight-value" id="dev-mentor-revenue">—</span>
+                    </div>
+                    <div class="dev-insight-row">
+                        <span class="dev-insight-label">Omzet pesanan ojek</span>
+                        <span class="dev-insight-value" id="dev-ojek-revenue">—</span>
+                    </div>
+                    <div class="dev-insight-row">
+                        <span class="dev-insight-label">Domisili customer terbanyak</span>
+                        <span class="dev-insight-value" id="dev-top-area">—</span>
+                    </div>
+                    <div class="dev-insight-row">
+                        <span class="dev-insight-label">Course dengan pesanan tertinggi</span>
+                        <span class="dev-insight-value" id="dev-top-course">—</span>
+                    </div>
+                    <div class="dev-insight-row">
+                        <span class="dev-insight-label">Rata-rata omzet per customer</span>
+                        <span class="dev-insight-value" id="dev-average-order">—</span>
+                    </div>
+                </div>
+
+                <div class="dev-section-title">Riwayat transaksi customer</div>
+                <div class="dev-history-controls">
+                    <input id="dev-search" type="search" placeholder="Cari nama / course" aria-label="Cari customer">
+                    <select id="dev-area-filter" aria-label="Filter domisili">
+                        <option value="">Semua domisili</option>
+                    </select>
+                </div>
+                <div id="dev-history-list"></div>
+                <div id="dev-history-count" class="dev-history-foot"></div>
+            </div>
+        </div>
+
+        <div id="dev-transaction-modal" class="dev-modal" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title" onclick="closeDevModal(event)">
+            <div class="dev-modal-card">
+                <div class="dev-modal-header">
+                    <h3 id="dev-modal-title">Detail transaksi</h3>
+                    <button class="dev-modal-close" type="button" aria-label="Tutup" onclick="closeDevModal()">×</button>
+                </div>
+                <div id="dev-modal-details"></div>
+            </div>
+        </div>
+
         <div class="bottom-nav">
             <div class="nav-item active" onclick="switchScreen('screen-home')" id="nav-home">
                 <div class="nav-icon">🏠</div>
@@ -622,11 +778,222 @@
                 <div class="nav-icon">👤</div>
                 <span>Profil</span>
             </div>
+            <div class="nav-item" onclick="switchScreen('screen-developer')" id="nav-developer">
+                <div class="nav-icon">📊</div>
+                <span>Developer</span>
+            </div>
         </div>
 
     </div>
 
     <script>
+        const devCsvRows = `03/12/2026 02:04:23,Rizky Pratama,2024,Keputih,Ojek,-,-,0,0,6,7000
+03/12/2026 23:19:34,Nabila Putri,2024,Keputih,Belajar dengan Mentor,Praktik Perencanaan Kota — ArcGIS / QGIS,Tatap muka privat,2,35000,0,0
+04/12/2026 07:20:05,Dimas Saputra,2023,Mulyosari,Belajar dengan Mentor,Praktik Perencanaan Wilayah — SketchUp / AutoCAD,Kelompok kecil bareng teman,1,20000,0,0
+04/12/2026 07:36:14,Aulia Rahma,2025,Mulyosari,Belajar dengan Mentor,Praktik Perencanaan Pesisir — Manajemen waktu & deadline,Konsultasi singkat per topik,2,25000,0,0
+05/12/2026 03:53:23,Fajar Nugroho,2025,Mulyosari,Belajar dengan Mentor,Praktik Perencanaan Kota — Persiapan presentasi / asistensi,Tatap muka privat,2,25000,0,0
+05/12/2026 15:50:23,Salsabila Azzahra,2023,Mulyosari,Belajar dengan Mentor,Praktik Perencanaan Pesisir — SketchUp / AutoCAD,Kelompok kecil bareng teman,2,20000,0,0
+06/12/2026 07:46:36,Muhammad Ilham,2025,Keputih,Ojek,-,-,0,0,4,3000
+06/12/2026 22:06:36,Anisa Fitriani,2022,Gebang,Belajar dengan Mentor,Praktik Perancangan Kota — SketchUp / AutoCAD,Online (Zoom / Meet),2,25000,0,0
+07/12/2026 00:30:24,Bagas Wijaya,2023,Keputih,Belajar dengan Mentor,Praktik Perencanaan Wilayah — ArcGIS / QGIS,Tatap muka privat,1,35000,0,0
+08/12/2026 23:55:04,Putri Maharani,2024,Gebang,Belajar dengan Mentor,Praktik Perencanaan Kota — ArcGIS / QGIS,Tatap muka privat,2,25000,0,0
+09/12/2026 12:22:43,Aditya Kusuma,2023,Keputih,Belajar dengan Mentor,Praktik Perencanaan Wilayah — SketchUp / AutoCAD,Tatap muka privat,1,25000,0,0
+09/12/2026 13:01:59,Dinda Permata,2025,Gebang,Belajar dengan Mentor,Praktik Perancangan Kota — ArcGIS / QGIS,Kelompok kecil bareng teman,2,30000,0,0
+11/12/2026 02:37:09,Reza Pahlevi,2022,Mulyosari,Belajar dengan Mentor,Praktik Perencanaan Pesisir — Analisis tata ruang & RDTR/RTRW,Kelompok kecil bareng teman,2,25000,0,0
+11/12/2026 03:33:01,Intan Nuraini,2023,Keputih,Ojek,-,-,0,0,2,3000
+11/12/2026 05:32:34,Bayu Setiawan,2023,Manyar,Belajar dengan Mentor,Praktik Perencanaan Kota — SketchUp / AutoCAD,Konsultasi singkat per topik,1,25000,0,0
+11/12/2026 07:37:45,Nadia Khairunnisa,2025,Keputih,Belajar dengan Mentor,Praktik Perencanaan Kota — Analisis tata ruang & RDTR/RTRW,Online (Zoom / Meet),2,20000,0,0
+12/12/2026 05:57:21,Alif Ramadhan,2023,Gebang,Belajar dengan Mentor,Praktik Perancangan Kota — Manajemen waktu & deadline,Konsultasi singkat per topik,2,24000,0,0
+12/12/2026 22:20:07,Zahra Amalia,2023,Manyar,Belajar dengan Mentor,Praktik Perencanaan Kota — Analisis tata ruang & RDTR/RTRW,Konsultasi singkat per topik,3,20000,0,0
+13/12/2026 15:14:56,Rendi Kurniawan,2023,Gebang,Belajar dengan Mentor,Praktik Perencanaan Kota — SketchUp / AutoCAD,Online (Zoom / Meet),2,25000,0,0
+16/12/2026 01:27:37,Tiara Puspita,2024,Keputih,Belajar dengan Mentor,Praktik Perencanaan Pesisir — Manajemen waktu & deadline,Kelompok kecil bareng teman,3,15000,0,0
+16/12/2026 15:53:02,Farhan Maulana,2023,Keputih,Ojek,-,-,0,0,6,7000
+16/12/2026 16:40:27,Citra Dewi,2024,Keputih,Ojek,-,-,0,0,4,5000`;
+        const devCsvFields = ["Waktu pesanan", "Nama customer", "Angkatan", "Domisili", "Jenis pesanan", "Course yang dipilih", "Metode belajar", "Jumlah sesi mentor", "Tarif per sesi (Rp)", "Jumlah trip ojek", "Tarif per trip (Rp)"];
+
+        function parseDevCsv(text) {
+            const rows = [];
+            let row = [];
+            let value = "";
+            let quoted = false;
+            for (let i = 0; i < text.length; i += 1) {
+                const char = text[i];
+                if (quoted) {
+                    if (char === '"' && text[i + 1] === '"') { value += '"'; i += 1; }
+                    else if (char === '"') quoted = false;
+                    else value += char;
+                } else if (char === '"') quoted = true;
+                else if (char === ",") { row.push(value); value = ""; }
+                else if (char === "\n") {
+                    row.push(value.replace(/\r$/, ""));
+                    if (row.some(function (cell) { return cell.trim(); })) rows.push(row);
+                    row = []; value = "";
+                } else value += char;
+            }
+            row.push(value.replace(/\r$/, ""));
+            if (row.some(function (cell) { return cell.trim(); })) rows.push(row);
+            return rows.map(function (values, index) {
+                const item = { id: index + 1 };
+                devCsvFields.forEach(function (field, fieldIndex) { item[field] = (values[fieldIndex] || "").trim(); });
+                return item;
+            });
+        }
+
+        const devOrders = parseDevCsv(devCsvRows);
+
+        function devFormatDate(value) {
+            const match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2})\.(\d{2})\.(\d{2})$/);
+            if (!match) return value;
+            return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })
+                .format(new Date(+match[3], +match[2] - 1, +match[1], +match[4], +match[5]));
+        }
+
+        function devMoney(value) {
+            return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(value)).replace(/\u00a0/g, " ");
+        }
+
+        function renderDevDashboard() {
+            const areas = {};
+            const customers = new Set();
+            const courses = {};
+            let mentorRevenue = 0;
+            let ojekRevenue = 0;
+            let mentorOrders = 0;
+            let ojekOrders = 0;
+            let mentorSessions = 0;
+            let ojekTrips = 0;
+            devOrders.forEach(function (row) {
+                areas[row.Domisili] = (areas[row.Domisili] || 0) + 1;
+                customers.add(row["Nama customer"]);
+                if (row["Jenis pesanan"] === "Belajar dengan Mentor") {
+                    mentorOrders += 1;
+                    mentorSessions += Number(row["Jumlah sesi mentor"]);
+                    mentorRevenue += Number(row["Jumlah sesi mentor"]) * Number(row["Tarif per sesi (Rp)"]);
+                    courses[row["Course yang dipilih"]] = (courses[row["Course yang dipilih"]] || 0) + 1;
+                } else {
+                    ojekOrders += 1;
+                    ojekTrips += Number(row["Jumlah trip ojek"]);
+                    ojekRevenue += Number(row["Jumlah trip ojek"]) * Number(row["Tarif per trip (Rp)"]);
+                }
+            });
+            const totalRevenue = mentorRevenue + ojekRevenue;
+            function topEntry(counts) {
+                return Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || "—";
+            }
+            const topArea = topEntry(areas);
+            const maxCourseOrders = Math.max.apply(null, Object.keys(courses).map(function (course) { return courses[course]; }).concat([0]));
+            const tiedPopularCourses = Object.keys(courses).filter(function (course) { return courses[course] === maxCourseOrders; }).length;
+            document.getElementById("dev-total-customers").textContent = customers.size;
+            document.getElementById("dev-total-revenue").textContent = devMoney(totalRevenue);
+            document.getElementById("dev-order-counts").textContent = mentorOrders + " / " + ojekOrders;
+            document.getElementById("dev-activity-note").textContent = mentorSessions + " sesi mentor • " + ojekTrips + " trip ojek";
+            document.getElementById("dev-mentor-revenue").textContent = devMoney(mentorRevenue);
+            document.getElementById("dev-ojek-revenue").textContent = devMoney(ojekRevenue);
+            document.getElementById("dev-top-area").textContent = topArea + " (" + areas[topArea] + " pesanan)";
+            document.getElementById("dev-top-course").textContent = tiedPopularCourses + " course seri • " + maxCourseOrders + " pesanan per course";
+            document.getElementById("dev-average-order").textContent = devMoney(Math.round(totalRevenue / (customers.size || 1)));
+
+            const filter = document.getElementById("dev-area-filter");
+            Object.keys(areas).sort().forEach(function (area) {
+                const option = document.createElement("option");
+                option.value = area; option.textContent = area; filter.appendChild(option);
+            });
+            renderDevHistory();
+        }
+
+        function renderDevHistory() {
+            const query = document.getElementById("dev-search").value.trim().toLocaleLowerCase("id");
+            const area = document.getElementById("dev-area-filter").value;
+            const filtered = devOrders.filter(function (row) {
+                const searchable = (row["Nama customer"] + " " + row.Angkatan + " " + row.Domisili + " " +
+                    row["Jenis pesanan"] + " " + row["Course yang dipilih"]).toLocaleLowerCase("id");
+                return (!query || searchable.includes(query)) && (!area || row.Domisili === area);
+            }).slice().reverse();
+            const list = document.getElementById("dev-history-list");
+            list.innerHTML = "";
+            if (!filtered.length) {
+                const empty = document.createElement("div");
+                empty.className = "dev-empty"; empty.textContent = "Tidak ada customer yang cocok.";
+                list.appendChild(empty);
+            }
+            filtered.forEach(function (row) {
+                const card = document.createElement("article");
+                card.className = "dev-history-card";
+                const header = document.createElement("div");
+                header.className = "dev-history-head";
+                const identity = document.createElement("div");
+                const name = document.createElement("div");
+                name.className = "dev-history-name";
+                name.textContent = row["Nama customer"] + " • " + row["Jenis pesanan"];
+                const date = document.createElement("div");
+                date.className = "dev-history-date";
+                date.textContent = devFormatDate(row["Waktu pesanan"]) + " • Angkatan " + row.Angkatan;
+                identity.append(name, date);
+                const serviceBadge = document.createElement("span");
+                serviceBadge.className = "dev-interest" + (row["Jenis pesanan"] === "Ojek" ? " maybe" : "");
+                serviceBadge.textContent = row["Jenis pesanan"] === "Ojek" ? "Ojek" : "Mentor";
+                header.append(identity, serviceBadge);
+                const summary = document.createElement("div");
+                summary.className = "dev-history-summary";
+                const transactionTotal = row["Jenis pesanan"] === "Ojek"
+                    ? Number(row["Jumlah trip ojek"]) * Number(row["Tarif per trip (Rp)"])
+                    : Number(row["Jumlah sesi mentor"]) * Number(row["Tarif per sesi (Rp)"]);
+                summary.textContent = row.Domisili + " • " + (row["Jenis pesanan"] === "Ojek"
+                    ? row["Jumlah trip ojek"] + " trip × " + devMoney(row["Tarif per trip (Rp)"])
+                    : row["Course yang dipilih"] + " • " + row["Jumlah sesi mentor"] + " sesi × " + devMoney(row["Tarif per sesi (Rp)"])) +
+                    " • Total " + devMoney(transactionTotal);
+                const detail = document.createElement("button");
+                detail.className = "dev-detail-button"; detail.type = "button"; detail.textContent = "Lihat detail transaksi";
+                detail.addEventListener("click", function () { showDevTransaction(row.id); });
+                card.append(header, summary, detail);
+                list.appendChild(card);
+            });
+            document.getElementById("dev-history-count").textContent = "Menampilkan " + filtered.length + " dari " + devOrders.length + " transaksi";
+        }
+
+        function showDevTransaction(id) {
+            const row = devOrders.find(function (item) { return item.id === id; });
+            if (!row) return;
+            document.getElementById("dev-modal-title").textContent = row["Nama customer"] + " • " + row["Jenis pesanan"];
+            const details = document.getElementById("dev-modal-details");
+            details.innerHTML = "";
+            devCsvFields.forEach(function (field) {
+                const item = document.createElement("div");
+                item.className = "dev-detail-item";
+                const label = document.createElement("strong");
+                label.textContent = field;
+                const value = document.createElement("span");
+                value.textContent = row[field] || "—";
+                item.append(label, value);
+                details.appendChild(item);
+            });
+            const total = row["Jenis pesanan"] === "Ojek"
+                ? Number(row["Jumlah trip ojek"]) * Number(row["Tarif per trip (Rp)"])
+                : Number(row["Jumlah sesi mentor"]) * Number(row["Tarif per sesi (Rp)"]);
+            const totalItem = document.createElement("div");
+            totalItem.className = "dev-detail-item";
+            const totalLabel = document.createElement("strong");
+            totalLabel.textContent = "Total omzet transaksi";
+            const totalValue = document.createElement("span");
+            totalValue.textContent = devMoney(total);
+            totalItem.append(totalLabel, totalValue);
+            details.appendChild(totalItem);
+            document.getElementById("dev-transaction-modal").classList.add("open");
+        }
+
+        function closeDevModal(event) {
+            if (!event || event.target.id === "dev-transaction-modal" || event.target.classList.contains("dev-modal-close")) {
+                document.getElementById("dev-transaction-modal").classList.remove("open");
+            }
+        }
+
+        document.getElementById("dev-search").addEventListener("input", renderDevHistory);
+        document.getElementById("dev-area-filter").addEventListener("change", renderDevHistory);
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") document.getElementById("dev-transaction-modal").classList.remove("open");
+        });
+        renderDevDashboard();
+
         function switchScreen(screenId) {
             // Sembunyikan semua layar
             document.querySelectorAll('.screen').forEach(function(screen) {
@@ -649,8 +1016,12 @@
                 document.getElementById('nav-pesanan').classList.add('active');
             } else if (screenId === 'screen-profil') {
                 document.getElementById('nav-profil').classList.add('active');
+            } else if (screenId === 'screen-developer') {
+                document.getElementById('nav-developer').classList.add('active');
             }
         }
     </script>
 </body>
 </html>
+
+
