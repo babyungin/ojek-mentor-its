@@ -407,7 +407,6 @@
         }
         .dev-stat-label { color: #7D899E; font-size: 0.63rem; line-height: 1.35; }
         .dev-stat-value { color: #25334D; font-size: 1rem; font-weight: 600; margin: 7px 0 3px; }
-        .dev-stat-value.profit { color: #B06E13; font-size: 0.82rem; }
         .dev-stat-note { color: #99A3B4; font-size: 0.58rem; line-height: 1.35; }
         .dev-section-title { color: var(--text-main); font-size: 0.83rem; font-weight: 600; margin: 18px 0 10px; }
         .dev-insight-card, .dev-history-card {
@@ -704,9 +703,9 @@
                         <div class="dev-stat-note">Total nilai transaksi dalam workbook</div>
                     </div>
                     <div class="dev-stat">
-                        <div class="dev-stat-label">Keuntungan bersih</div>
-                        <div class="dev-stat-value profit">Belum dihitung</div>
-                        <div class="dev-stat-note">Workbook belum mencatat biaya operasional</div>
+                        <div class="dev-stat-label">Rata-rata omzet per customer</div>
+                        <div class="dev-stat-value" id="dev-average-order">—</div>
+                        <div class="dev-stat-note">Total omzet dibagi customer unik</div>
                     </div>
                     <div class="dev-stat">
                         <div class="dev-stat-label">Pesanan mentor / ojek</div>
@@ -732,10 +731,6 @@
                     <div class="dev-insight-row">
                         <span class="dev-insight-label">Course dengan pesanan tertinggi</span>
                         <span class="dev-insight-value" id="dev-top-course">—</span>
-                    </div>
-                    <div class="dev-insight-row">
-                        <span class="dev-insight-label">Rata-rata omzet per customer</span>
-                        <span class="dev-insight-value" id="dev-average-order">—</span>
                     </div>
                 </div>
 
